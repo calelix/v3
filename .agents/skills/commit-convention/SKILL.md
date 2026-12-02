@@ -1,61 +1,83 @@
 ---
 name: commit-convention
-description: 커밋 단위를 정하거나 Git 커밋 메시지를 작성·검토하거나 사용자가 요청한 변경을 커밋할 때 이 저장소의 커밋 기준과 Conventional Commits 형식을 적용한다.
+description: Use when asked to split changes into Git commits, write or review commit messages, or create local commits in this repository.
 ---
 
-# 커밋 컨벤션
+# Commit conventions
 
-## 적용 방법
+- Use read-only operations when proposing a split, drafting a commit message, or reviewing one.
+- Stage changes and create commits only when asked to create local commits.
 
-- 실제 변경사항의 목적을 보고 타입을 고른다. 커밋 메시지를 검토할 때는 형식과 타입이 변경사항에 맞는지 확인한다.
-- 메시지 작성이나 검토 요청은 메시지 또는 검토 결과를 반환한다. 사용자가 커밋을 요청하면 커밋에 포함될 변경사항을 확인해 요청 범위만 커밋한다. 커밋 후 해시와 제목을 보고한다.
+## Split changes into commits
 
-## 커밋 단위
+- Complete one objective per commit. Each change must contribute to the same specific outcome.
+  - Split changes when there is a reason to review or revert them separately and each intermediate commit works and can be verified.
+- Later commits may depend on verifiable earlier commits.
+- Commit bug fixes with their regression tests. Keep schemas and generated files together when they must match. Commit dependency declarations with their lockfiles.
+- Include any documentation and configuration changes needed to keep the contract consistent.
+- If the deployment has a defined order or involves a database backfill, verify compatibility between the code versions and data that will coexist at each stage.
 
-한 커밋은 하나의 변경 목적을 완결한다. 사용자가 정한 범위 안에서 각 커밋 시점의 동작과 관련 검증을 먼저 고려한다. 변경 일부를 떼어도 나머지의 동작과 검증이 성립하면, 별도로 검토·채택·되돌릴 이유가 있는지 판단한다. 파일 수, 변경 줄 수, 이슈 번호, 커밋 타입은 분할을 검토하는 단서로 삼는다.
+## Commit messages
 
-- 버그 수정과 그 버그를 재현하는 회귀 테스트를 함께 커밋한다. 동작이나 계약에 맞춰야 하는 문서·설정·생성 파일도 묶는다. 스키마와 생성 파일, 의존성 선언과 락파일은 각각 일치하는 상태로 커밋한다.
-- 이번 목적과 무관한 버그 수정, 포맷 정리, 독립적인 리팩터링은 같은 파일이나 이슈에 있어도 분리한다.
-- 동작을 유지하는 선행 리팩터링은 각 중간 상태에 의미가 있고 검증할 수 있을 때 먼저 커밋한다. 후속 커밋은 선행 커밋에 의존할 수 있다. 안전하게 분리할 지점이 없으면 묶는다.
-- 배포 순서나 DB 백필이 있다면 배포 단계별로 공존하는 코드 버전과 데이터의 호환성을 따로 확인한다.
-- 커밋 직전에 선택한 커밋 방식으로 실제 기록될 변경이 요청 범위와 제목에 맞는지 확인한다. 같은 파일에 여러 변경이 섞여 있어도 요청 범위만 포함하고, 범위 밖의 기존 스테이징과 작업 트리 변경은 보존한다.
-- 실제 커밋 후보 상태에서 관련 검증을 수행해 새 회귀가 생겼는지 확인하고, 검증 범위와 결과를 보고한다. 커밋 후보와 다른 작업 트리만 검증했다면 커밋 후보를 미검증으로 표시한다.
+- Write all commit messages in English.
+- Write a one-line subject in the form `<type>: <change summary>`.
+  - Identify what changed and how. Choose the type that matches the main purpose of the change.
+- If you cannot inspect the changes, check only the message language, format, and whether the type is allowed.
 
-## 메시지 형식
+### Types
 
-```text
-<type>[(<scope>)][!]: <description>
+- `feat` for new features
+- `fix` for bug fixes
+- `docs` for documentation additions or edits
+- `style` for formatting changes that preserve code behavior
+- `refactor` for structural improvements that preserve behavior
+- `perf` for performance improvements
+- `test` for additions or changes to tests
+- `build` for changes to build configuration or dependencies
+- `ci` for changes to CI configuration or scripts
+- `chore` for other maintenance
+- `revert` for reverting a previous commit
 
-[본문]
+## Create a commit
 
-[푸터]
-```
+### Scope and candidate
 
-- 제목은 변경을 한 줄로 요약한다. 콜론 뒤에 공백 한 칸을 둔다.
-- 스코프는 선택 사항이다. `search`나 `auth`처럼 변경 영역을 괄호 안에 적는다.
-- 본문과 푸터는 선택 사항이다. 본문에는 변경 이유나 배경을 적고, 푸터에는 이슈 참조나 하위 호환성 변경을 적는다. 제목, 본문, 푸터 사이는 빈 줄로 구분한다.
-- 하위 호환성이 깨지면 제목의 콜론 바로 앞에 `!`를 넣거나 푸터에 `BREAKING CHANGE: <변경 내용>`을 적는다. 두 표기를 함께 쓸 수 있다.
+- **Scope**
+  - Run `git status` to identify any Git operation in progress, such as a merge, rebase, or cherry-pick. Hold the commit if completing that operation is outside the request.
+  - Read the relevant staged and unstaged diffs and the contents of any untracked files in scope.
+  - Select only the requested changes, even within a single file. Preserve out-of-scope content and its staging state.
+  - Hold the commit if you cannot determine the scope or isolate the changes safely.
+- **Candidate**
+  - A plain `git commit` records the entire index. When you specify only paths, Git records the working tree contents of those tracked paths.
+  - Compare the full diff that the chosen method will record with the requested scope. If `git status` shows a path that belongs in the candidate diff and the diff omits it, find out why. Hold the commit if you cannot determine what it would record.
+  - For every commit method, check in advance which changes will remain staged after the commit.
+    - If you specify paths, check that out-of-scope changes already staged in those same paths will remain staged.
+    - If you use a separate index, run `git diff --cached <candidate-tree>` against the original index to see what will remain staged after the commit.
 
-## 타입
+### Verification
 
-| 타입 | 용도 |
-| --- | --- |
-| `feat` | 새 기능 추가 |
-| `fix` | 버그 수정 |
-| `docs` | 문서 추가·수정 |
-| `style` | 코드 동작에 영향 없는 포맷 변경 |
-| `refactor` | 동작을 유지하면서 코드 구조 개선 |
-| `perf` | 성능 개선 |
-| `test` | 테스트 추가·수정 |
-| `build` | 빌드 설정 또는 의존성 변경 |
-| `ci` | CI 설정 또는 스크립트 변경 |
-| `chore` | 그 밖의 유지보수 작업 |
-| `revert` | 이전 커밋 되돌리기 |
+- Record the target branch or detached `HEAD` state, any Git operation in progress, the base commit, and the candidate tree ID or full diff.
+- If you identify a hook that changes the candidate, confirm that the hook's changes are in scope and verify them.
+- Run the relevant checks on the actual candidate.
+  - If changes outside the candidate could affect the checks, isolate the candidate and run the checks there.
+- **Failed checks**
+  - Hold the commit.
+  - If the same failure occurs on the base commit under the same conditions and you confirm it is unrelated to the current change, report it as a pre-existing failure. Proceed only if both the user and the repository rules allow committing with that failure.
+- **Unverified checks**
+  - Report any checks you could not run.
+  - Hold the commit if the user or repository requires any of those checks.
 
-```text
-fix(auth): 만료된 토큰 갱신 오류 수정
-docs: 커밋 메시지 예시 추가
-feat(api)!: 검색 응답의 페이지네이션 형식 변경
+### Execution and results
 
-BREAKING CHANGE: 응답의 page 필드를 cursor 필드로 교체한다.
-```
+- **Before committing**
+  - Recheck the commit target, any Git operation in progress, the base commit, and the candidate.
+  - If any of these changed, start again with the scope check.
+- **Commit failure**
+  - Before retrying, recheck the commit target, any Git operation in progress, `HEAD`, the index, and the working tree.
+- **Check the result**
+  - Compare the actual commit target, parent commits, contents, and subject with what you expected. Also compare the remaining staged and unstaged changes with what you expected.
+  - If you find a difference, stop before creating any further commits.
+  - If the recorded content differs from the verified candidate, report the commit as unverified.
+- **Report**
+  - Report the actual commit hash and subject, along with the verification commands and results.
+  - If there are any discrepancies, failures, or holds, report the reasons.
