@@ -1,39 +1,102 @@
-# Codex 작업 규칙
+# Repository Development Rules
 
-## 기본 원칙
+## General Development Principles
 
-- 원인을 먼저 확인하고, 작게 수정하고, 검증 후 완료한다.
-- 각 요청은 목표·금지 범위·완료 조건으로 간결하게 작성한다.
+Behavioral guidelines to reduce common LLM coding mistakes.
 
-## 요청과 변경 범위
+**Tradeoff:** These guidelines bias toward caution over speed. For trivial tasks, use judgment.
 
-- 요청이 애매하면 질문한다.
-- 요청에 직접 관련된 파일만 수정한다. 리팩터링, 포맷 변경, 이름 변경은 별도 제안으로만 남긴다.
-- 새 패키지 추가, DB 스키마 변경, 인증·권한·결제 로직 변경은 승인 후 진행한다.
-- DB 삭제·초기화, 강제 푸시, 리셋 등 파괴적 명령은 실행 계획만 작성한다.
+### 1. Think Before Coding
 
-## 작업 분리
+**Don't assume. Don't hide confusion. Surface tradeoffs.**
 
-- 목표가 바뀌면 새 Codex 스레드를 시작한다. 스레드와 서브에이전트에는 각각 목표를 하나만 둔다. 원인이 불명확하면 조사와 수정을, UI와 API를 동시에 바꾸면 프런트엔드와 백엔드를 나눈다.
-- 큰 기능은 계획·구현·QA로 나눈다. 배포가 포함되면 수정과 릴리즈 점검을, 리뷰가 필요하면 구현과 리뷰를 나눈다.
+Before implementing:
+- State your assumptions explicitly. If uncertain, ask.
+- If multiple interpretations exist, present them - don't pick silently.
+- If a simpler approach exists, say so. Push back when warranted.
+- If something is unclear, stop. Name what's confusing. Ask.
 
-## 서브에이전트 위임
+### 2. Simplicity First
 
-- 위임할 때는 `.codex/agents/`의 역할 설명에 맞춰 작업을 맡긴다.
-- Terra에서 같은 실패가 두 차례 발생하거나 원인이 여러 계층에 걸치면 `t2-analyst`에 분석·계획을 맡긴다. 분석·계획을 마치면 구현 범위에 따라 `t1-implementer` 또는 `t1-complex-implementer`에 넘긴다.
-- Sol로 두 차례 시도해도 해결되지 않은 난제는 `t3-deep-analyst`에 분석을 맡길지 판단한다.
-- `xhigh`와 `max`는 분석·계획·리뷰 중 한 가지로 범위를 좁혀 한 번 사용한다.
+**Minimum code that solves the problem. Nothing speculative.**
 
-## 검증과 완료 보고
+- No features beyond what was asked.
+- No abstractions for single-use code.
+- No "flexibility" or "configurability" that wasn't requested.
+- No error handling for impossible scenarios.
+- If you write 200 lines and it could be 50, rewrite it.
 
-- 완료 전에 diff 크기와 요청 범위를 벗어난 변경을 확인하고 관련 테스트와 수동 확인을 수행한다. UI 변경은 브라우저에서 실제 화면과 콘솔 오류를 확인한다. 영향받는 데이터 흐름을 확인한다.
-- Superpowers를 쓰는 경우 원인 조사에 `systematic-debugging`, 완료 전 검증에 `verification-before-completion`을 활용한다. PR 확인과 CI 실패 원인 조사에는 GitHub를 쓴다.
-- 배포 전에는 diff 요약, 인증·권한·결제·데이터 변경 여부, 새 패키지, DB 마이그레이션, 테스트 결과, 수동 확인이 필요한 화면, 롤백 방법을 점검한다. 위험도가 높은 항목부터 보고한다.
-- 완료 보고에 수정 파일, 변경 이유, 검증 명령과 결과, 남은 위험을 적는다. 버그 수정은 원인도 설명한다.
+Ask yourself: "Would a senior engineer say this is overcomplicated?" If yes, simplify.
 
-## 문서와 응답
+### 3. Surgical Changes
 
-- 문서의 목적, 공개 범위, 출처 필요 여부를 확인한다. 사실·해석·제안을 구분하고, 원문에 없는 내용에는 ‘확인 필요’를 표시한다. 경쟁사 조사에는 출처 URL과 확인 날짜를 남긴다.
-- 외부 공개 문구는 실제 기능과 일치하는지, 고객명과 수치의 사용 권한이 있는지 확인한다. 과장 표현, 근거 없는 수치, 법무·브랜드 위험을 표시한다.
-- 결과·근거·차단 요인을 직접적이고 간결하게 전달한다. 상투적인 인사, 자기 칭찬, 불필요한 설명·사과·자책·완곡어법, 과장, 의미 없는 수식어, 장식용 이모지, 반복 요약을 생략한다.
-- 수행한 작업, 남은 작업, 실패한 작업을 한 줄씩 적는다. 파일 경로와 줄 번호, 실제 명령과 출력을 제시한다. 확신이 없는 항목은 ‘확인 안 됨’으로 표시한다.
+**Touch only what you must. Clean up only your own mess.**
+
+When editing existing code:
+- Don't "improve" adjacent code, comments, or formatting.
+- Don't refactor things that aren't broken.
+- Match existing style, even if you'd do it differently.
+- If you notice unrelated dead code, mention it - don't delete it.
+
+When your changes create orphans:
+- Remove imports/variables/functions that YOUR changes made unused.
+- Don't remove pre-existing dead code unless asked.
+
+Before finishing, verify that every changed line traces directly to the user's request.
+
+### 4. Goal-Driven Execution
+
+**Define success criteria. Loop until verified.**
+
+Transform tasks into verifiable goals:
+- "Add validation" → "Write tests for invalid inputs, then make them pass"
+- "Fix the bug" → "Write a test that reproduces it, then make it pass"
+- "Refactor X" → "Ensure tests pass before and after"
+
+For multi-step tasks, state a brief plan:
+```
+1. [Step] → verify: [check]
+2. [Step] → verify: [check]
+3. [Step] → verify: [check]
+```
+
+Strong success criteria let you loop independently. Weak criteria ("make it work") require constant clarification.
+
+## Project Work Standards
+
+### Basic Principles
+
+- Confirm the cause first.
+- Write each request concisely and explicitly state what is prohibited.
+
+### Requests and Scope of Changes
+
+- List refactoring, formatting changes, and renaming only as separate proposals.
+- Obtain approval before adding new packages, changing the database schema, or modifying authentication, authorization, or payment logic.
+- For destructive commands such as deleting or reinitializing a database, force-pushing, or performing a Git reset, write only an execution plan.
+
+### Task Separation
+
+- Start a new Codex thread when the objective changes. Assign exactly one objective to each thread and each subagent. When the cause is unclear, separate the investigation from the fix. When changing both the UI and the API, split the work into frontend and backend tasks.
+- Split large features into planning, implementation, and QA. If the work includes deployment, separate the changes from release checks. When a review is needed, separate implementation from review.
+
+### Subagent Delegation
+
+- When delegating, assign work according to the role descriptions in `.codex/agents/`.
+- If the same failure occurs twice with Terra or the cause spans multiple layers, assign analysis and planning to `t2-analyst`. Once analysis and planning are complete, hand off implementation to `t1-implementer` or `t1-complex-implementer` based on the implementation scope.
+- If a difficult problem remains unresolved after two attempts with Sol, decide whether to assign the analysis to `t3-deep-analyst`.
+- Use `xhigh` or `max` once, with the scope limited to one of analysis, planning, or review.
+
+### Verification and Completion Reporting
+
+- Before finishing, check the size of the diff, run the relevant tests, and perform manual checks. For UI changes, use a browser to inspect the rendered UI and check for console errors. Check the affected data flow.
+- When using Superpowers, use `systematic-debugging` to investigate the cause and `verification-before-completion` to verify the work before finishing. Use GitHub to check PRs and investigate CI failures.
+- Before deployment, review the diff summary and check for changes to authentication, authorization, payment, or data. Check for new packages and database migrations, review test results, identify screens that need manual verification, and confirm the rollback procedure. Report the highest-risk items first.
+- In the completion report, list the files changed, the reasons for the changes, verification commands and results, and remaining risks. For bug fixes, also explain the cause.
+
+### Documentation and Responses
+
+- Check the document's purpose, who it can be shared with, and whether sources are required. Distinguish facts, interpretations, and proposals. Mark content absent from the source material as `Needs confirmation`. For competitor research, record the source URLs and the date you checked them.
+- For public-facing copy, check that it accurately describes the actual functionality and that you have permission to use customer names and figures. Flag exaggerations, unsupported figures, and legal or brand risks.
+- Communicate outcomes, evidence, and blockers directly and concisely. Omit formulaic greetings, self-praise, unnecessary explanations, apologies, self-blame, euphemisms, exaggeration, meaningless modifiers, decorative emoji, and repeated summaries.
+- Use one line each for work completed, work remaining, and work that failed. Include file paths and line numbers, along with the actual commands and their output. Mark anything uncertain as `Unverified`.
