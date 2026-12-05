@@ -1,3 +1,15 @@
+<!-- intent-skills:start -->
+## Skill Loading
+
+Use the repository’s installed Intent. If it is unavailable, report the missing dependency instead of downloading a replacement.
+Before editing files for a substantial task:
+- Run `pnpm exec intent list` from the workspace root to see available local skills.
+- If a listed skill matches the task, run `pnpm exec intent load <package>#<skill>` before changing files.
+- Use the loaded `SKILL.md` guidance while making the change.
+- Monorepos: when working across packages, run the skill check from the workspace root and prefer the local skill for the package being changed.
+- Multiple matches: prefer the most specific local skill for the package or concern you are changing; load additional skills only when the task spans multiple packages or concerns.
+<!-- intent-skills:end -->
+
 # Repository Development Rules
 
 ## General Development Principles
@@ -74,6 +86,18 @@ Strong success criteria let you loop independently. Weak criteria ("make it work
 - List refactoring, formatting changes, and renaming only as separate proposals.
 - Obtain approval before adding new packages, changing the database schema, or modifying authentication, authorization, or payment logic.
 - For destructive commands such as deleting or reinitializing a database, force-pushing, or performing a Git reset, write only an execution plan.
+
+### Comments
+
+Assume nearly all comments are unnecessary. Write or keep a comment only if it fits one of the five exceptions below and omitting it would lose necessary information or affect required tool behavior.
+
+- Legal notices or license headers.
+- Explanations of non-obvious behavior required by an external dependency, platform, vendor, or protocol that this repository cannot change.
+- Necessary tool directives such as `// prettier-ignore` or scoped suppressions for faulty, overly strict, or style-only lint rules.
+- Doc comments that define a public API contract, including caller requirements, guarantees, or side effects.
+- Issue or RFC links that explain constraints the code cannot express.
+
+Enforce constraints this repository controls through APIs, types, lint rules, or tests.
 
 ### Vendored CSS
 
