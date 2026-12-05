@@ -1,3 +1,4 @@
+app/styles/vendor/**/*.css
 dist/
 node_modules/
 .next/

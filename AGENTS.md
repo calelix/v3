@@ -75,6 +75,12 @@ Strong success criteria let you loop independently. Weak criteria ("make it work
 - Obtain approval before adding new packages, changing the database schema, or modifying authentication, authorization, or payment logic.
 - For destructive commands such as deleting or reinitializing a database, force-pushing, or performing a Git reset, write only an execution plan.
 
+### Vendored CSS
+
+- Store only unmodified external CSS with a traceable, reproducible source in `app/styles/vendor/`. ESLint and Prettier skip CSS in this directory.
+- Keep app-specific CSS overrides in stylesheets covered by ESLint and Prettier.
+- Move existing CSS into the vendor directory only when the user explicitly directs you to.
+
 ### Task Separation
 
 - Start a new Codex thread when the objective changes. Assign exactly one objective to each thread and each subagent. When the cause is unclear, separate the investigation from the fix. When changing both the UI and the API, split the work into frontend and backend tasks.
