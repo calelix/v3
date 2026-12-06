@@ -101,7 +101,7 @@ Enforce constraints this repository controls through APIs, types, lint rules, or
 
 ### Vendored CSS
 
-- Store only unmodified external CSS with a traceable, reproducible source in `app/styles/vendor/`. ESLint and Prettier skip CSS in this directory.
+- Store only unmodified external CSS with a traceable, reproducible source in the vendor directory. ESLint and Prettier skip CSS in this directory.
 - Keep app-specific CSS overrides in stylesheets covered by ESLint and Prettier.
 - Move existing CSS into the vendor directory only when the user explicitly directs you to.
 
