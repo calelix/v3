@@ -10,7 +10,10 @@ export const metadata = {
   description: "JGPARK's Personal Website",
 }
 
-const pageLinks = [{ href: "/moments", label: "갤러리" }]
+const pageLinks = [
+  { href: "/blog", label: "블로그" },
+  { href: "/moments", label: "갤러리" },
+]
 
 export default function Page() {
   return (

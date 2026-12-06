@@ -146,7 +146,7 @@
     @apply text-xl font-bold tracking-tight;
   }
 
-  main :where(p, li, blockquote) {
+  main :where(p, li, blockquote):not(:where(.typeset *)) {
     @apply text-sm leading-6 text-zinc-700 dark:text-muted-foreground;
   }
 
