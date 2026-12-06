@@ -1,5 +1,8 @@
+import createMDX from "@next/mdx"
 import type { NextConfig } from "next"
 
-const nextConfig: NextConfig = {}
+const nextConfig: NextConfig = {
+  pageExtensions: ["tsx", "ts", "jsx", "js", "mdx"],
+}
 
-export default nextConfig
+export default createMDX()(nextConfig)
