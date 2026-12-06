@@ -1,4 +1,4 @@
-import { RiGithubFill, RiMailLine } from "@remixicon/react"
+import { RiArrowRightUpLine } from "@remixicon/react"
 import Image from "next/image"
 
 import { cn } from "@/lib/utils"
@@ -7,13 +7,21 @@ import { PageFlow } from "./page-flow"
 
 export const metadata = {
   title: "JGPARK",
-  description: "JGPARK's Personal Website",
+  description: "JGPARK의 개인 웹사이트",
 }
 
 const pageLinks = [
-  { href: "/blog", label: "블로그" },
-  { href: "/moments", label: "갤러리" },
+  { href: "/blog", label: "블로그", description: "작업과 관심사에 관한 글을 작성합니다." },
+  { href: "/moments", label: "갤러리", description: "일상에서의 사진을 게시합니다." },
 ]
+
+const landingLinkClassName =
+  "inline-flex min-h-8 min-w-11 items-center rounded-sm underline decoration-1 decoration-foreground/25 underline-offset-[2.5px] transition-[text-decoration-color] duration-[240ms] hover:decoration-foreground/60 focus-visible:decoration-foreground/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground motion-reduce:transition-none pointer-coarse:min-h-11"
+
+const contactLinkClassName = cn(
+  landingLinkClassName,
+  "font-emphasis text-sm leading-none font-semibold text-foreground"
+)
 
 export default function Page() {
   return (
@@ -26,33 +34,41 @@ export default function Page() {
             "min-[45rem]:gap-x-[clamp(2rem,5vw,4rem)] min-[45rem]:gap-y-[clamp(1rem,2vw,1.5rem)]"
           )}
         >
-          <h1 className="min-[45rem]:self-end">JGPARK</h1>
+          <h1 className="font-emphasis min-[45rem]:self-end">
+            박종광﹒<span lang="en">JGPARK</span>
+          </h1>
           <div className="grid gap-[clamp(0.75rem,1.5vw,1rem)] wrap-anywhere break-keep min-[45rem]:self-start">
             <p className="leading-7">
               제가 만드는 서비스가 사용자에게 어떤 가치를 전하는지, 그 가치를 전달하는 과정에서 우리를 불필요하게
-              번거롭게 하거나 어렵게 만드는 요소는 무엇인지에 늘 관심이 있습니다. 사용자에게 닿아 실제로 쓰이고 작은
-              도움이라도 될 때 비로소 기여했다고 느낍니다.
+              번거롭게 하거나 어렵게 만드는 요소는 무엇인지에 늘 관심이 있습니다. 사용자에게 닿아 실제로 쓰이고 작은 도움이라도 될 때 비로소 기여했다고 느낍니다.
             </p>
-            <p className="leading-7">
-              소설을 읽는 것을 좋아하고 카페에 앉아 공부하며 생각을 정리하는 시간을 즐깁니다. 혼자 깊이 집중하는 순간을
-              좋아하면서도, 때로는 대화를 통해 생각이 확장되는 경험을 소중하게 여깁니다.
+            <p className="pb-[4.25rem] leading-7 pointer-coarse:pb-24">
+              {
+                "소설을 읽는 것을 좋아하고 카페에 앉아 공부하며 생각을 정리하는 시간을 즐깁니다. 혼자 깊이 집중하는 순간을 좋아하면서도, 때로는 대화를 통해 생각이 확장되는 경험을 소중하게 "
+              }
+              <span className="relative inline-block pe-24 whitespace-nowrap">
+                여깁니다.
+                <span
+                  role="navigation"
+                  aria-label="연락 링크"
+                  className="absolute end-0 top-full flex w-24 items-start gap-2"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="h-4 w-6 -rotate-9 rounded-bl-2xl border-b border-l border-muted-foreground/70"
+                  />
+                  <span className="grid">
+                    <a href="mailto:jgpark7281@gmail.com" lang="en" className={contactLinkClassName}>
+                      Email
+                    </a>
+                    <a href="https://github.com/calelix" lang="en" className={cn(contactLinkClassName, "gap-1")}>
+                      GitHub
+                      <RiArrowRightUpLine aria-hidden="true" className="size-3.5 shrink-0 text-muted-foreground" />
+                    </a>
+                  </span>
+                </span>
+              </span>
             </p>
-            <nav aria-label="Links" lang="en" className="-ms-1.5 flex gap-1">
-              <a
-                href="mailto:jgpark7281@gmail.com"
-                aria-label="Send email"
-                className="inline-flex size-8 items-center justify-center rounded-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
-              >
-                <RiMailLine aria-hidden="true" className="size-5" />
-              </a>
-              <a
-                href="https://github.com/calelix"
-                aria-label="GitHub profile"
-                className="inline-flex size-8 items-center justify-center rounded-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
-              >
-                <RiGithubFill aria-hidden="true" className="size-5" />
-              </a>
-            </nav>
           </div>
           <div
             className={cn(
@@ -62,9 +78,9 @@ export default function Page() {
             )}
           >
             <Image
-              className="h-auto w-full mask-[radial-gradient(ellipse_70%_83%_at_50%_17%,#000_82%,transparent)]"
+              className="h-auto w-full mask-[radial-gradient(ellipse_70%_83%_at_50%_17%,#000_82%,transparent)] grayscale-[0.25]"
               src="/JGPARK.png"
-              alt="Profile photo of JGPARK"
+              alt="JGPARK의 프로필 사진"
               width={1254}
               height={1254}
               sizes="(min-width: 45rem) clamp(10.5rem, 18vw, 12.5rem), clamp(8rem, 36vw, 10.5rem)"
@@ -73,19 +89,7 @@ export default function Page() {
             />
           </div>
         </section>
-        {pageLinks.length > 0 && (
-          <section className="mt-8 grid gap-3 sm:mt-10">
-            <h2 id="explore-heading" className="text-sm font-medium">
-              둘러보기
-            </h2>
-            <PageFlow
-              currentLabel="홈"
-              highlightCurrent={false}
-              linkClassName="text-inherit hover:text-brand"
-              links={pageLinks}
-            />
-          </section>
-        )}
+        {pageLinks.length > 0 && <PageFlow links={pageLinks} linkClassName={landingLinkClassName} />}
       </div>
     </main>
   )
