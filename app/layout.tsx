@@ -1,5 +1,4 @@
-import { Courier_Prime } from "next/font/google"
-import localFont from "next/font/local"
+import { Asta_Sans, Grandiflora_One } from "next/font/google"
 
 import "./globals.css"
 import favicon from "./favicon.svg"
@@ -15,25 +14,18 @@ export const metadata = {
   },
 }
 
-const hahmlet = localFont({
-  src: "./fonts/hahmlet-hangul.woff2",
-  weight: "100 900",
-  variable: "--font-hahmlet",
-  preload: false,
+const astaSans = Asta_Sans({
+  subsets: ["latin"],
+  variable: "--font-asta-sans",
+  fallback: ["sans-serif"],
   adjustFontFallback: false,
-  declarations: [
-    {
-      prop: "unicode-range",
-      value: "U+1100-11FF, U+3130-318F, U+A960-A97F, U+AC00-D7A3, U+D7B0-D7FF, U+FFA0-FFDC",
-    },
-  ],
 })
 
-const fontMono = Courier_Prime({
-  weight: ["400", "700"],
-  style: ["normal", "italic"],
-  subsets: ["latin"],
-  variable: "--font-courier-prime",
+const grandifloraOne = Grandiflora_One({
+  weight: "400",
+  variable: "--font-grandiflora-one",
+  preload: false,
+  fallback: [],
   adjustFontFallback: false,
 })
 
@@ -46,7 +38,7 @@ export default function RootLayout({
     <html
       lang="ko"
       suppressHydrationWarning
-      className={cn("antialiased", fontMono.variable, "font-sans", hahmlet.variable)}
+      className={cn("antialiased", astaSans.variable, grandifloraOne.variable, "font-sans")}
     >
       <body>
         <ThemeProvider>{children}</ThemeProvider>
