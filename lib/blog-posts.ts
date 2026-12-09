@@ -1,5 +1,14 @@
-import { readdir, readFile } from "node:fs/promises"
+import { readFile } from "node:fs/promises"
 import { join } from "node:path"
+
+import matter from "gray-matter"
+import type { ComponentType } from "react"
+
+const postModules = import.meta.glob<{ default: ComponentType }>([
+  "/content/*/*.mdx",
+  // Turbopack interprets ? in imported filenames as a query and cannot resolve them.
+  "!/content/*/*[?]*.mdx",
+])
 
 export const blogCategories = [
   {
@@ -19,51 +28,67 @@ export const blogCategories = [
   },
 ] as const
 
-function isPublicationDate(value: unknown): value is string {
-  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false
+function publicationDate(value: unknown) {
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?Z)?$/.test(value)) return
 
   const date = new Date(value)
-  return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value
+  if (!Number.isFinite(date.getTime()) || date.toISOString().slice(0, 10) !== value.slice(0, 10)) return
+  return date.toISOString()
 }
 
-async function readPost(directory: string, slug: string) {
-  const metadataPath = join(directory, `${slug}.json`)
-  const source = await readFile(metadataPath, "utf8")
-  let metadata: unknown
-  try {
-    metadata = JSON.parse(source)
-  } catch (cause) {
-    throw new Error(`Invalid blog post JSON in ${metadataPath}`, { cause })
-  }
-
-  if (
-    !metadata ||
-    typeof metadata !== "object" ||
-    !("title" in metadata) ||
-    typeof metadata.title !== "string" ||
-    !metadata.title.trim() ||
-    !("publishedAt" in metadata) ||
-    !isPublicationDate(metadata.publishedAt)
-  ) {
-    throw new Error(`Invalid blog post metadata in ${metadataPath}. Expected title and publishedAt (YYYY-MM-DD).`)
-  }
-
-  return { slug, title: metadata.title, publishedAt: metadata.publishedAt }
-}
-
-/** Publishes MDX files that have a sibling JSON file containing their title and publication date. */
-export function getBlogCategories() {
+export async function getBlogCategories() {
   return Promise.all(
     blogCategories.map(async (category) => {
-      const directory = join(process.cwd(), "content", category.slug)
-      const entries = await readdir(directory, { withFileTypes: true })
-      const files = new Set(entries.filter((entry) => entry.isFile()).map((entry) => entry.name))
-      const slugs = [...files].filter((file) => file.endsWith(".mdx")).map((file) => file.slice(0, -".mdx".length))
-      const publishedSlugs = slugs.filter((slug) => files.has(`${slug}.json`))
-      const posts = await Promise.all(publishedSlugs.map((slug) => readPost(directory, slug)))
-      posts.sort((a, b) => b.publishedAt.localeCompare(a.publishedAt) || a.slug.localeCompare(b.slug))
-
-      return { ...category, posts }
+      const prefix = `/content/${category.slug}/`
+      const posts = await Promise.all(
+        Object.keys(postModules)
+          .filter((path) => path.startsWith(prefix))
+          .map(async (path) => {
+            const source = await readFile(
+              join(process.cwd(), "content", category.slug, path.slice(prefix.length)),
+              "utf8"
+            )
+            const opening = /^\uFEFF?---[ \t]*\r?\n/.exec(source)
+            if (!opening) return
+            const closing = /^---[ \t]*(?:\r?\n|$)/m.exec(source.slice(opening[0].length))
+            if (!closing) return
+            const header = source.slice(0, opening[0].length + closing.index + closing[0].length)
+            const frontmatter: unknown = matter(header, { language: "yaml" }).data
+            if (
+              !frontmatter ||
+              typeof frontmatter !== "object" ||
+              !("status" in frontmatter) ||
+              frontmatter.status !== "published"
+            )
+              return
+            const title = "title" in frontmatter ? frontmatter.title : undefined
+            const publishedAt = publicationDate("publishedAt" in frontmatter ? frontmatter.publishedAt : undefined)
+            if (typeof title !== "string" || !title.trim() || !publishedAt) {
+              throw new Error(
+                `Invalid blog post metadata in ${path}. Expected title and a quoted publishedAt date or UTC ISO timestamp.`
+              )
+            }
+            const description =
+              "description" in frontmatter && typeof frontmatter.description === "string"
+                ? frontmatter.description.trim() || undefined
+                : undefined
+            return {
+              slug: path.slice(prefix.length, -".mdx".length),
+              title,
+              publishedAt,
+              description,
+              showOnHome: !("showOnHome" in frontmatter) || frontmatter.showOnHome !== false,
+            }
+          })
+      )
+      const published = posts.filter((post) => post !== undefined)
+      published.sort((a, b) => b.publishedAt.localeCompare(a.publishedAt) || a.slug.localeCompare(b.slug))
+      return { ...category, posts: published }
     })
   )
+}
+
+export async function getBlogPost(category: string, slug: string) {
+  const postModule = await postModules[`/content/${category}/${slug}.mdx`]()
+  return postModule.default
 }
