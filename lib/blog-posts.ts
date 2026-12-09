@@ -5,17 +5,17 @@ export const blogCategories = [
   {
     slug: "building",
     name: "제작하기",
-    description: "무언가를 만들면서 무엇을 고민했고 어떤 선택을 했는지 기록한다.",
+    description: "흥미로운 무언가를 만들어 보고 있습니다.",
   },
   {
     slug: "thinking",
     name: "생각하기",
-    description: "혼자 앉아 떠오른 질문이나 생각을 글로 풀어낸다.",
+    description: "크고 작은 일을 생각해 보고 있습니다.",
   },
   {
     slug: "reading",
     name: "열람하기",
-    description: "다른 사람이 쓴 글이나 책에서 마음에 남은 대목과, 거기서 이어진 내 생각을 담는다.",
+    description: "궁금한 마음으로 조금씩 읽어 보고 있습니다.",
   },
 ] as const
 

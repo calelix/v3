@@ -1,3 +1,4 @@
+import { RiInbox2Line } from "@remixicon/react"
 import type { Metadata } from "next"
 import Link from "next/link"
 
@@ -40,10 +41,10 @@ export default async function BlogPage() {
   return (
     <div className="min-h-svh px-[clamp(1.25rem,5vw,4rem)] py-[clamp(2rem,7svh,5.5rem)]">
       <div className="relative mx-auto w-full max-w-4xl">
-        <div className="absolute top-0 right-0 flex w-fit items-center xl:right-full xl:mr-12">
+        <div className="mb-2 flex w-fit items-center xl:absolute xl:top-0 xl:right-full xl:mr-12 xl:mb-0">
           <Link
             href="/"
-            className="inline-flex min-h-8 items-start rounded-sm font-emphasis text-base font-semibold whitespace-nowrap text-foreground underline decoration-foreground/25 decoration-1 underline-offset-[2.5px] transition-[text-decoration-color] duration-[240ms] hover:decoration-foreground/60 focus-visible:decoration-foreground/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground motion-reduce:transition-none pointer-coarse:min-h-11"
+            className="inline-flex min-h-8 items-start rounded-sm font-emphasis text-sm font-semibold whitespace-nowrap text-foreground underline decoration-foreground/25 decoration-1 underline-offset-[2.5px] transition-[text-decoration-color] duration-[240ms] hover:decoration-foreground/60 focus-visible:decoration-foreground/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground motion-reduce:transition-none pointer-coarse:min-h-11"
           >
             집으로
           </Link>
@@ -71,7 +72,12 @@ export default async function BlogPage() {
                   <p>{category.description}</p>
                 </div>
                 {category.posts.length === 0 ? (
-                  <p className="text-muted-foreground">아직 게시된 글이 없어요.</p>
+                  <p className="text-muted-foreground">
+                    <span className="flex items-start gap-2 wrap-anywhere break-keep">
+                      <RiInbox2Line aria-hidden="true" className="mt-[calc((1lh-1rem)/2)] size-4 shrink-0" />
+                      아직 작성된 글이 없습니다.
+                    </span>
+                  </p>
                 ) : (
                   <PostList posts={category.posts.slice(0, visiblePostCount)} />
                 )}

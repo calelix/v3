@@ -94,7 +94,7 @@ export default function Page() {
                 서재
               </Link>
             </h2>
-            <p className="mt-1">작업과 관심사에 관한 글을 작성합니다.</p>
+            <p className="mt-1">작업과 관심사에 관한 글을 작성하고 있습니다.</p>
           </div>
           <div className="min-w-0 wrap-anywhere break-keep">
             <h2 className="scroll-mt-6 font-emphasis text-lg font-semibold">
@@ -105,7 +105,7 @@ export default function Page() {
                 사진첩
               </Link>
             </h2>
-            <p className="mt-1">일상에서의 사진을 게시합니다.</p>
+            <p className="mt-1">일상에서의 사진을 게시하고 있습니다.</p>
           </div>
         </nav>
       </div>
