@@ -1,8 +1,6 @@
 import type { Metadata } from "next"
-import Link from "next/link"
 
-import { buttonVariants } from "@/components/ui/button"
-import { cn } from "@/lib/utils"
+import { HomeLink } from "@/components/home-link"
 
 export const metadata: Metadata = {
   title: "404 | JGPARK",
@@ -18,16 +16,7 @@ export default function NotFound() {
           <path d="M32 1C32 12 13 12 13 25S32 38 32 50" stroke="currentColor" strokeDasharray="3 3" />
           <path d="M28 49L32 56L36 49Z" fill="currentColor" />
         </svg>
-        <Link
-          href="/"
-          aria-label="잠시 쉬어가기, 홈으로"
-          className={cn(
-            buttonVariants({ variant: "secondary", size: "lg" }),
-            "rounded-md font-emphasis text-sm font-semibold"
-          )}
-        >
-          잠시 쉬어가기
-        </Link>
+        <HomeLink aria-label="잠시 쉬어가기, 홈으로">잠시 쉬어가기</HomeLink>
       </div>
     </main>
   )

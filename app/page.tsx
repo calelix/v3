@@ -20,7 +20,7 @@ export default function Page() {
             "min-[45rem]:gap-x-[clamp(2rem,5vw,4rem)] min-[45rem]:gap-y-[clamp(1rem,2vw,1.5rem)]"
           )}
         >
-          <h1 className="font-emphasis min-[45rem]:self-end">박종광﹒JGPARK</h1>
+          <h1 className="font-emphasis">박종광﹒JGPARK</h1>
           <div className="grid gap-[clamp(0.75rem,1.5vw,1rem)] wrap-anywhere break-keep min-[45rem]:self-start">
             <p className="leading-7">
               제가 만드는 서비스가 사용자에게 어떤 가치를 전하는지, 그 가치를 전달하는 과정에서 우리를 불필요하게
@@ -86,23 +86,23 @@ export default function Page() {
         </section>
         <nav aria-label="사이트 메뉴" className="mt-8 grid max-w-xl gap-x-8 gap-y-5 min-[24rem]:grid-cols-2 sm:mt-10">
           <div className="min-w-0 wrap-anywhere break-keep">
-            <h2 className="text-base font-medium text-foreground">
+            <h2 className="scroll-mt-6 font-emphasis text-lg font-semibold">
               <Link
                 href="/blog"
                 className="inline-flex min-h-8 min-w-11 items-center rounded-sm underline decoration-foreground/25 decoration-1 underline-offset-[2.5px] transition-[text-decoration-color] duration-[240ms] hover:decoration-foreground/60 focus-visible:decoration-foreground/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground motion-reduce:transition-none pointer-coarse:min-h-11"
               >
-                블로그
+                서재
               </Link>
             </h2>
             <p className="mt-1">작업과 관심사에 관한 글을 작성합니다.</p>
           </div>
           <div className="min-w-0 wrap-anywhere break-keep">
-            <h2 className="text-base font-medium text-foreground">
+            <h2 className="scroll-mt-6 font-emphasis text-lg font-semibold">
               <Link
                 href="/moments"
                 className="inline-flex min-h-8 min-w-11 items-center rounded-sm underline decoration-foreground/25 decoration-1 underline-offset-[2.5px] transition-[text-decoration-color] duration-[240ms] hover:decoration-foreground/60 focus-visible:decoration-foreground/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground motion-reduce:transition-none pointer-coarse:min-h-11"
               >
-                갤러리
+                사진첩
               </Link>
             </h2>
             <p className="mt-1">일상에서의 사진을 게시합니다.</p>
