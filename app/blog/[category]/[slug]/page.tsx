@@ -1,6 +1,6 @@
-import Link from "next/link"
 import { notFound } from "next/navigation"
 
+import { ParentLink } from "@/components/parent-link"
 import { getBlogCategories, getBlogPost } from "@/lib/blog-posts"
 import { blogSlugPath } from "@/lib/blog-slug"
 
@@ -21,14 +21,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ categ
   return (
     <main className="min-h-svh px-[clamp(1.25rem,5vw,4rem)] py-[clamp(2rem,7svh,5.5rem)]">
       <div className="relative mx-auto w-full max-w-4xl">
-        <div className="mb-2 flex w-fit items-center xl:absolute xl:top-0 xl:right-full xl:mr-12 xl:mb-0">
-          <Link
-            href={`/blog/${entry.slug}`}
-            className="inline-flex min-h-8 items-start rounded-sm font-emphasis text-sm font-semibold whitespace-nowrap text-foreground underline decoration-foreground/25 decoration-1 underline-offset-[2.5px] transition-[text-decoration-color] duration-[240ms] hover:decoration-foreground/60 focus-visible:decoration-foreground/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground motion-reduce:transition-none pointer-coarse:min-h-11"
-          >
-            {entry.name}로
-          </Link>
-        </div>
+        <ParentLink href={`/blog/${entry.slug}`}>{entry.name}로</ParentLink>
         <header className="grid gap-2">
           <h1 className="font-emphasis">{post.title}</h1>
           <time dateTime={post.publishedAt} className="text-xs text-muted-foreground">

@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 
+import { ParentLink } from "@/components/parent-link"
 import { getBlogCategories } from "@/lib/blog-posts"
 import { blogSlugPath } from "@/lib/blog-slug"
 
@@ -21,14 +22,7 @@ export default async function BlogPage() {
   return (
     <div className="min-h-svh px-[clamp(1.25rem,5vw,4rem)] py-[clamp(2rem,7svh,5.5rem)]">
       <div className="relative mx-auto w-full max-w-4xl">
-        <div className="mb-2 flex w-fit items-center xl:absolute xl:top-0 xl:right-full xl:mr-12 xl:mb-0">
-          <Link
-            href="/"
-            className="inline-flex min-h-8 items-start rounded-sm font-emphasis text-sm font-semibold whitespace-nowrap text-foreground underline decoration-foreground/25 decoration-1 underline-offset-[2.5px] transition-[text-decoration-color] duration-[240ms] hover:decoration-foreground/60 focus-visible:decoration-foreground/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground motion-reduce:transition-none pointer-coarse:min-h-11"
-          >
-            집으로
-          </Link>
-        </div>
+        <ParentLink href="/">집으로</ParentLink>
         <main className="grid gap-8 sm:gap-10">
           <header className="grid gap-3">
             <h1 className="font-emphasis">서재</h1>
