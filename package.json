@@ -1,8 +1,9 @@
 {
-  "name": "v3",
+  "name": "v4",
   "version": "0.0.1",
   "type": "module",
   "private": true,
+  "packageManager": "pnpm@12.28.0",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
