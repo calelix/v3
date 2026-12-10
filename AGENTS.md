@@ -126,6 +126,7 @@ Enforce constraints this repository controls through APIs, types, lint rules, or
 
 ### Documentation and Responses
 
+- `docs/solutions/` records verified fixes, best practices, and workflow patterns. Entries are grouped by category and use YAML frontmatter (`module`, `tags`, `problem_type`) for lookup when planning or implementing changes, debugging issues, or making decisions in documented areas.
 - Check the document's purpose, who it can be shared with, and whether sources are required. Distinguish facts, interpretations, and proposals. Mark content absent from the source material as `Needs confirmation`. For competitor research, record the source URLs and the date you checked them.
 - For public-facing copy, check that it accurately describes the actual functionality and that you have permission to use customer names and figures. Flag exaggerations, unsupported figures, and legal or brand risks.
 - Communicate outcomes, evidence, and blockers directly and concisely. Omit formulaic greetings, self-praise, unnecessary explanations, apologies, self-blame, euphemisms, exaggeration, meaningless modifiers, decorative emoji, and repeated summaries.
