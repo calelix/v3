@@ -1,10 +1,26 @@
+import type { Metadata } from "next"
 import { notFound } from "next/navigation"
+import { cache } from "react"
 
 import { ParentLink } from "@/components/parent-link"
 import { getBlogCategories, getBlogPost } from "@/lib/blog-posts"
 import { blogSlugPath } from "@/lib/blog-slug"
 
 const publicationDate = new Intl.DateTimeFormat("ko-KR", { dateStyle: "long", timeZone: "UTC" })
+
+type BlogPostPageProps = { params: Promise<{ category: string; slug: string }> }
+
+const getPublishedPost = cache(async (category: string, slug: string) => {
+  const entry = (await getBlogCategories()).find((item) => item.slug === category)
+  const post = entry?.posts.find((item) => {
+    const segment = blogSlugPath(item.slug)
+    return encodeURIComponent(segment) === slug || segment === slug
+  })
+
+  if (!entry || !post) notFound()
+
+  return { entry, post }
+})
 
 export async function generateStaticParams() {
   const categories = await getBlogCategories()
@@ -14,15 +30,27 @@ export async function generateStaticParams() {
   )
 }
 
-export default async function BlogPostPage({ params }: { params: Promise<{ category: string; slug: string }> }) {
+export async function generateMetadata({ params }: BlogPostPageProps): Promise<Metadata> {
   const { category, slug } = await params
-  const entry = (await getBlogCategories()).find((item) => item.slug === category)
-  const post = entry?.posts.find((item) => {
-    const segment = blogSlugPath(item.slug)
-    return encodeURIComponent(segment) === slug || segment === slug
-  })
+  const { entry, post } = await getPublishedPost(category, slug)
 
-  if (!entry || !post) notFound()
+  return {
+    title: `${post.title} | JGPARK`,
+    description: post.description,
+    openGraph: {
+      type: "article",
+      title: post.title,
+      description: post.description,
+      siteName: "JGPARK",
+      publishedTime: post.publishedAt,
+      section: entry.name,
+    },
+  }
+}
+
+export default async function BlogPostPage({ params }: BlogPostPageProps) {
+  const { category, slug } = await params
+  const { entry, post } = await getPublishedPost(category, slug)
 
   const Post = await getBlogPost(entry.slug, post.slug)
 
