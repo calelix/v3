@@ -1,4 +1,4 @@
-import { Asta_Sans, Grandiflora_One } from "next/font/google"
+import { Asta_Sans, Grandiflora_One, Source_Code_Pro } from "next/font/google"
 
 import "./globals.css"
 import favicon from "./favicon.svg"
@@ -29,6 +29,15 @@ const grandifloraOne = Grandiflora_One({
   adjustFontFallback: false,
 })
 
+const sourceCodePro = Source_Code_Pro({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-source-code-pro",
+  preload: false,
+  fallback: [],
+  adjustFontFallback: false,
+})
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -38,7 +47,7 @@ export default function RootLayout({
     <html
       lang="ko"
       suppressHydrationWarning
-      className={cn("antialiased", astaSans.variable, grandifloraOne.variable, "font-sans")}
+      className={cn("antialiased", astaSans.variable, grandifloraOne.variable, sourceCodePro.variable, "font-sans")}
     >
       <body>
         <ThemeProvider>{children}</ThemeProvider>

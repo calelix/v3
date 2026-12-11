@@ -6,6 +6,14 @@ import { blogSlugPath } from "@/lib/blog-slug"
 
 const publicationDate = new Intl.DateTimeFormat("ko-KR", { dateStyle: "long", timeZone: "UTC" })
 
+export async function generateStaticParams() {
+  const categories = await getBlogCategories()
+
+  return categories.flatMap(({ slug: category, posts }) =>
+    posts.map(({ slug }) => ({ category, slug: blogSlugPath(slug) }))
+  )
+}
+
 export default async function BlogPostPage({ params }: { params: Promise<{ category: string; slug: string }> }) {
   const { category, slug } = await params
   const entry = (await getBlogCategories()).find((item) => item.slug === category)
