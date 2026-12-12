@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <main className="grid min-h-svh place-items-center px-[clamp(1.25rem,5vw,4rem)] py-[clamp(2rem,7svh,5.5rem)]">
+    <main className="grid min-h-svh place-items-center px-5 py-8 sm:px-8 sm:py-12 lg:px-12 lg:py-16 xl:px-16 xl:py-22">
       <div className="grid w-full max-w-4xl justify-items-center gap-4 text-center break-keep">
         <h1 className="font-emphasis">404</h1>
         <p className="font-emphasis text-base leading-7 font-semibold">페이지를 찾을 수 없습니다.</p>

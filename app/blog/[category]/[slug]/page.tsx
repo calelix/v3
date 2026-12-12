@@ -55,7 +55,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const Post = await getBlogPost(entry.slug, post.slug)
 
   return (
-    <main className="min-h-svh px-[clamp(1.25rem,5vw,4rem)] py-[clamp(2rem,7svh,5.5rem)]">
+    <main className="min-h-svh px-5 py-8 sm:px-8 sm:py-12 lg:px-12 lg:py-16 xl:px-16 xl:py-22">
       <div className="relative mx-auto w-full max-w-4xl">
         <ParentLink href={`/blog/${entry.slug}`}>{entry.name}로</ParentLink>
         <header className="grid gap-2">

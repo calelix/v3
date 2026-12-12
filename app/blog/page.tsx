@@ -20,7 +20,7 @@ export default async function BlogPage() {
     .slice(0, 3)
 
   return (
-    <div className="min-h-svh px-[clamp(1.25rem,5vw,4rem)] py-[clamp(2rem,7svh,5.5rem)]">
+    <div className="min-h-svh px-5 py-8 sm:px-8 sm:py-12 lg:px-12 lg:py-16 xl:px-16 xl:py-22">
       <div className="relative mx-auto w-full max-w-4xl">
         <ParentLink href="/">집으로</ParentLink>
         <main className="grid gap-8 sm:gap-10">

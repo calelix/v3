@@ -18,9 +18,15 @@
   --code-brand-accent: color-mix(in oklab, var(--color-brand) 42%, var(--foreground));
 
   background-color: color-mix(in oklab, var(--foreground, black) 6%, var(--background, white));
-  padding: clamp(1rem, 2vw, 1.25rem);
+  padding: 1rem;
   font-size: 0.875rem;
   line-height: 1.7;
+}
+
+@media (min-width: 1000px) {
+  .typeset-docs pre {
+    padding: 1.25rem;
+  }
 }
 
 .typeset-docs img {
