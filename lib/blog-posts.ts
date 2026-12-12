@@ -4,7 +4,10 @@ import { join } from "node:path"
 import matter from "gray-matter"
 import type { ComponentType } from "react"
 
-const postModules = import.meta.glob<{ default: ComponentType }>([
+type Heading = { id: string; title: string }
+export type BlogChapter = Heading & { sections: Heading[] }
+
+const postModules = import.meta.glob<{ default: ComponentType; __blogOutline: BlogChapter[] }>([
   "/content/*/*.mdx",
   // Turbopack interprets ? in imported filenames as a query and cannot resolve them.
   "!/content/*/*[?]*.mdx",
@@ -89,6 +92,5 @@ export async function getBlogCategories() {
 }
 
 export async function getBlogPost(category: string, slug: string) {
-  const postModule = await postModules[`/content/${category}/${slug}.mdx`]()
-  return postModule.default
+  return postModules[`/content/${category}/${slug}.mdx`]()
 }

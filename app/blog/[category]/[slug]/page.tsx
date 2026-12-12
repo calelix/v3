@@ -3,6 +3,7 @@ import { notFound } from "next/navigation"
 import { cache } from "react"
 
 import { ParentLink } from "@/components/parent-link"
+import { PostTableOfContents } from "@/components/post-table-of-contents"
 import { getBlogCategories, getBlogPost } from "@/lib/blog-posts"
 import { blogSlugPath } from "@/lib/blog-slug"
 
@@ -52,7 +53,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const { category, slug } = await params
   const { entry, post } = await getPublishedPost(category, slug)
 
-  const Post = await getBlogPost(entry.slug, post.slug)
+  const { default: Post, __blogOutline: blogOutline } = await getBlogPost(entry.slug, post.slug)
 
   return (
     <main className="min-h-svh px-5 py-8 sm:px-8 sm:py-12 lg:px-12 lg:py-16 xl:px-16 xl:py-22">
@@ -67,9 +68,16 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             <p className="text-sm leading-relaxed wrap-anywhere break-keep text-muted-foreground">{post.description}</p>
           )}
         </header>
-        <article className="typeset typeset-docs mt-8 sm:mt-10">
-          <Post />
-        </article>
+        <div className="relative mt-8 sm:mt-10">
+          <PostTableOfContents
+            key={`${entry.slug}/${post.slug}`}
+            articleId="blog-post-content"
+            chapters={blogOutline}
+          />
+          <article id="blog-post-content" className="typeset typeset-docs [&_h2]:scroll-mt-20 [&_h3]:scroll-mt-20">
+            <Post />
+          </article>
+        </div>
       </div>
     </main>
   )
